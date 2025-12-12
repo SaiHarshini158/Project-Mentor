@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Mentor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Peer Review & Project Feedback Management System</h1>
+    <h3>Project Manager Dashboard</h3>
+</header>
+
+<nav>
+    <a href="#students">Students</a>
+    <a href="#projects">Projects</a>
+    <a href="#review">Submit Peer Review</a>
+    <a href="#feedback-summary">Feedback Summary</a>
+</nav>
+
+<!-- Students Section -->
+<div id="students" class="container">
+    <h2>Enrolled Students</h2>
+
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>ID</th>
+            <th>Project Assigned</th>
+        </tr>
+        <tr>
+            <td>Arjun</td>
+            <td>IB4408</td>
+            <td>AI Chatbot</td>
+        </tr>
+        <tr>
+            <td>Sarah</td>
+            <td>IB7703</td>
+            <td>Online Learning Portal</td>
+        </tr>
+        <tr>
+            <td>Dev</td>
+            <td>IB8805</td>
+            <td>Peer Review App</td>
+        </tr>
+    </table>
+</div>
+
+<!-- Projects Section -->
+<div id="projects" class="container">
+    <h2>Project Submissions</h2>
+
+    <table>
+        <tr>
+            <th>Project Title</th>
+            <th>Student</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>AI Chatbot</td>
+            <td>Arjun</td>
+            <td>Submitted</td>
+        </tr>
+        <tr>
+            <td>Online Learning Portal</td>
+            <td>Sarah</td>
+            <td>Pending Review</td>
+        </tr>
+        <tr>
+            <td>Peer Review App</td>
+            <td>Dev</td>
+            <td>Under Review</td>
+        </tr>
+    </table>
+</div>
+
+<!-- Peer Review Form -->
+<div id="review" class="container">
+    <h2>Submit Peer Review</h2>
+
+    <form onsubmit="submitReview(event)">
+        <div class="form-group">
+            <label for="reviewer">Reviewer Name</label>
+            <input type="text" id="reviewer" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+            <label for="project-select">Project</label>
+            <select id="project-select">
+                <option value="AI Chatbot">AI Chatbot - Arjun</option>
+                <option value="Online Learning Portal">Online Learning Portal - Sarah</option>
+                <option value="Peer Review App">Peer Review App - Dev</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="rating">Rating (1–5)</label>
+            <input type="number" id="rating" min="1" max="5">
+        </div>
+
+        <div class="form-group">
+            <label for="comments">Detailed Feedback</label>
+            <textarea id="comments" rows="5" placeholder="Enter constructive feedback..."></textarea>
+        </div>
+
+        <button type="submit">Submit Review</button>
+    </form>
+</div>
+
+<!-- Feedback Summary -->
+<div id="feedback-summary" class="container">
+    <h2>Feedback Summary</h2>
+
+    <table id="summary-table">
+        <tr>
+            <th>Project</th>
+            <th>Average Rating</th>
+            <th>Latest Feedback</th>
+        </tr>
+        <tr>
+            <td>AI Chatbot</td>
+            <td id="rating-AI Chatbot">No reviews</td>
+            <td id="feedback-AI Chatbot">No feedback</td>
+        </tr>
+        <tr>
+            <td>Online Learning Portal</td>
+            <td id="rating-Online Learning Portal">No reviews</td>
+            <td id="feedback-Online Learning Portal">No feedback</td>
+        </tr>
+        <tr>
+            <td>Peer Review App</td>
+            <td id="rating-Peer Review App">No reviews</td>
+            <td id="feedback-Peer Review App">No feedback</td>
+        </tr>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
